@@ -1,0 +1,11 @@
+on:
+  workflow_call:
+    secrets:
+      VIDHI_METRICS_KEY: {required: false}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    environment: vidhi-metrics
+    steps:
+      - env: {KEY: "${{ secrets.VIDHI_METRICS_KEY }}"}
+        run: echo "RESULT length=${#KEY}"
